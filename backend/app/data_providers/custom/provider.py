@@ -401,7 +401,7 @@ class GenericHTTPProvider(CheckedDailyClient):
         # 窗口子段切分（自然日）：大窗口（days>=20）时"batch 只 × 全窗口"单帧
         # 可达数十万行，normalize 内存峰值巨大、中途失败整批丢失。
         # 切分后单帧 = batch × 子段天数 × 240 行，失败恢复粒度细化到子段。
-        subs = self._split_minute_window(start_time, end_time)
+        subs = self._split_minute_window(start_time, end_time, self.MINUTE_SUBSEGMENT_DAYS)
         chunks = list(chunked(symbols, cfg.batch))
         total = len(chunks) * len(subs)
         done = 0
